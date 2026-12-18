@@ -1,0 +1,13 @@
+name: host-tests                          # name shown on github's actions tab
+on: [push, pull_request]                  # run on every push and every pull request
+jobs:
+  test:
+    runs-on: ubuntu-latest                # github's linux machine, it already has gcc and cmake
+    steps:
+      - uses: actions/checkout@v4         # download this repo's code
+      - name: Configure (downloads googletest and the esp32-camera headers)
+        run: cmake -S . -B build
+      - name: Build
+        run: cmake --build build -j
+      - name: Run the tests
+        run: ctest --test-dir build --output-on-failure

@@ -1,0 +1,6 @@
+# build output, cmake recreates it
+build/
+# python cache from tools/plant_bugs.py
+__pycache__/
+# editor settings
+.vscode/
